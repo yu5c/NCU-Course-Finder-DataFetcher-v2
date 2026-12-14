@@ -65,7 +65,8 @@ export async function insertCourseExtra(db, courseExtra) {
 			-- $3, $4, $5, $6,
 			-- $7,
 			-- $8
-		)
+		) ON CONFLICT (serial_no) DO UPDATE
+			SET course_type = EXCLUDED.course_type
 	`);
 
 	return await sqlStatements.courseExtraInsert.run([

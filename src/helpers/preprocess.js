@@ -19,8 +19,13 @@ export function preprocessCourseBase($, departmentId, collegeId) {
 	};
 }
 export function preprocessCourseExtra($) {
+	let serialNo = Number($.serialNo);
+	if (!Number.isSafeInteger(serialNo) || serialNo <= 0) {
+		throw new Error(`Invalid course serial number: '${$.serialNo}'`);
+	}
+
 	return {
-		serialNo: $.serialNo,
+		serialNo,
 		courseType: normalizeCourseType($.courseType),
 		// isPreSelect: $.isPreSelect,
 		// isFirstRun: $.isFirstRun,
