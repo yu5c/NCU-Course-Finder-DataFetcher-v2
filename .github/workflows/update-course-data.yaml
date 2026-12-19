@@ -1,9 +1,9 @@
 name: Update Course Data
 
 on:
-  schedule:
-    - cron: "5 1,5,9,13,17,21 * * *"
-      timezone: Asia/Taipei
+  #schedule:
+    #- cron: "5 1,5,9,13,17,21 * * *"
+      #timezone: Asia/Taipei
   workflow_dispatch:
 
 permissions:
